@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АРХИВ БАТЬКА ГЛЕБА // УЦЕЛЕВШИЕ ЗАПИСИ 2024</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #090808;
+      color: #d8d2c7;
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.65;
+      padding: 20px 14px 60px;
+      background-image: 
+        radial-gradient(circle at 50% 0%, #1c1010 0%, #090808 65%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      border: 1px solid #3a2323;
+      background: rgba(14, 12, 12, 0.94);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+      padding: 28px 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px dashed #4a2a2a;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      color: #9e8f8f;
+    }
+
+    .status-badge {
+      background: #2b1111;
+      color: #ff5e5e;
+      border: 1px solid #6e2222;
+      padding: 3px 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #f0e6d8;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-left: 4px solid #a82828;
+      padding-left: 14px;
+    }
+
+    .subtitle {
+      color: #a89f96;
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #2b2222;
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: #161212;
+      color: #c7bdb3;
+      border: 1px solid #3b2a2a;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #a82828;
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: #7a1c1c;
+      border-color: #c93838;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #e66767;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+
+    .dossier-card {
+      background: #120f0f;
+      border: 1px solid #2e2222;
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .dossier-card::before {
+      content: "УЦЕЛЕВШИЙ ФРАГМЕНТ";
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: #1c1414;
+      border: 1px solid #4a2a2a;
+      color: #b87a7a;
+      font-size: 0.72rem;
+      padding: 1px 8px;
+    }
+
+    .burned-note {
+      background: #18110e;
+      border-left: 3px solid #b55d24;
+      padding: 14px 16px;
+      margin: 18px 0;
+      color: #e3cbb8;
+    }
+
+    .conspirators-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .person-box {
+      background: #141010;
+      border: 1px solid #332424;
+      padding: 12px 14px;
+    }
+
+    .person-box.dead {
+      border-color: #591c1c;
+      background: #170d0d;
+    }
+
+    .person-title {
+      font-weight: bold;
+      color: #f0e6d8;
+      margin-bottom: 4px;
+    }
+
+    .person-status {
+      font-size: 0.8rem;
+      color: #e05a5a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .person-status.alive {
+      color: #d49b42;
+    }
+
+    ul.log-list {
+      list-style: none;
+      margin: 14px 0 20px;
+    }
+
+    ul.log-list li {
+      padding: 10px 14px;
+      border-left: 2px solid #7a1c1c;
+      background: #120f0f;
+      margin-bottom: 10px;
+    }
+
+    .cipher-box {
+      background: #0d0b0b;
+      border: 1px dashed #5e2c2c;
+      padding: 16px;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .cipher-text {
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      color: #ff7b7b;
+      margin: 10px 0;
+      word-break: break-word;
+    }
+
+    .decode-btn {
+      background: #241818;
+      color: #e8ded3;
+      border: 1px solid #6e3535;
+      padding: 7px 14px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .decode-btn:hover {
+      background: #7a1c1c;
+      color: #fff;
+    }
+
+    .decoded-result {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #2e1d1d;
+      color: #9be09b;
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding-top: 14px;
+      border-top: 1px solid #2b2222;
+      font-size: 0.82rem;
+      color: #7d7272;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.35rem; }
+      .container { padding: 18px 14px; }
+      .tab-btn { width: 100%; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span>АРХИВ РАССЛЕДОВАНИЯ // СЕКТОР 04</span>
+      <span class="status-badge">СТАТУС: УЦЕЛЕВШИЕ ЗАПИСИ ВОССТАНОВЛЕНЫ</span>
+    </div>
+
+    <h1>ЗАПИСИ БАТЬКА ГЛЕБА</h1>
+    <div class="subtitle">
+      Материалы из потайного хранилища в старом логове. Документы считались сожжёнными, но основной архив уцелел и попал в руки расследования.
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Заговор пятерых</button>
+      <button class="tab-btn" onclick="openTab('tab2', this)">2. Подготовка и резня</button>
+      <button class="tab-btn" onclick="openTab('tab3', this)">3. Пожар и уцелевший архив</button>
+      <button class="tab-btn" onclick="openTab('tab4', this)">4. Записи о Госте</button>
+    </div>
+
+    <!-- ВКЛАДКА 1 -->
+    <div id="tab1" class="section active">
+      <h2>Заговор пяти участников</h2>
+      <p>
+        Из личных тетрадей Батька Глеба стало известно, что переворот 2024 года не был случайностью. Внутри старого ордена сформировалась тайная группа из пяти человек, решивших полностью захватить власть и перестроить организацию под себя.
+      </p>
+
+      <div class="conspirators-grid">
+        <div class="person-box">
+          <div class="person-title">1. Батя Глеба</div>
+          <div class="person-status alive">Организатор заговора</div>
+          <div>Главный координатор плана. Составлял схемы захвата и вёл личные дневники подготовки.</div>
+        </div>
+        <div class="person-box">
+          <div class="person-title">2. Мать Глеба</div>
+          <div class="person-status alive">Соучастница / Админ</div>
+          <div>Отвечала за прикрытие группы и уничтожение неугодных документов.</div>
+        </div>
+        <div class="person-box">
+          <div class="person-title">3. Дед Глеба</div>
+          <div class="person-status alive">Соучастник / Админ</div>
+          <div>Знал старые ходы логова и помогал расставлять ловушки внутри убежища.</div>
+        </div>
+        <div class="person-box dead">
+          <div class="person-title">4. Неизвестный участник #1</div>
+          <div class="person-status">УБИТ / ЛИЧНОСТЬ СТЁРТА</div>
+          <div>Отвечал за вскрытие оружейных складов. Устранён своими же сообщниками сразу после захвата власти.</div>
+        </div>
+        <div class="person-box dead">
+          <div class="person-title">5. Неизвестный участник #2</div>
+          <div class="person-status">УБИТ / ЛИЧНОСТЬ СТЁРТА</div>
+          <div>Помогал зачищать следы в архивах. Убит вместе с четвёртым заговорщиком, чтобы не осталось лишних свидетелей.</div>
+        </div>
+      </div>
+
+      <div class="burned-note">
+        <strong>Примечание следователя:</strong> Имена двоих погибших заговорщиков вырезаны из обложек и залиты чёрной краской. Батя Глеба избавился от них, как только они выполнили самую грязную работу.
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 2 -->
+    <div id="tab2" class="section">
+      <h2>Долгая подготовка и резня в культе</h2>
+      <p>
+        Заговорщики готовили удар месяцами. Они понимали, что в открытом бою старый орден во главе с Гостем им не одолеть, поэтому действовали исподтишка.
+      </p>
+
+      <ul class="log-list">
+        <li>
+          <strong>Кража оружия со складов:</strong> Четвёртый и пятый участники по ночам выносили снаряжение и оружие из закрытых хранилищ культа, пряча их в тайниках у входа в пещеру.
+        </li>
+        <li>
+          <strong>Установка ловушек:</strong> Дед и Батя заранее заминировали и перекрыли запасные выходы из старого логова, чтобы во время нападения никто из хранителей не смог выбраться наружу.
+        </li>
+        <li>
+          <strong>Уничтожение записей для путаницы:</strong> Перед самым ударом заговорщики специально сожгли часть журналов и подменили списки дежурств, чтобы внутри культа начался хаос и недоверие.
+        </li>
+        <li>
+          <strong>Вырезка старого культа:</strong> В назначенную ночь пятеро заговорщиков перекрыли выходы и устроили бойню в пещере. Почти весь старый состав был вырезан, а выжившие в панике бежали. Так на обломках ордена появился новый «Культ Вырубателей».
+        </li>
+      </ul>
+    </div>
+
+    <!-- ВКЛАДКА 3 -->
+    <div id="tab3" class="section">
+      <h2>Ложный пожар и спасение архива</h2>
+      <p>
+        После переворота Батя Глеба приказал сжечь старые комнаты и избавиться от лишних свидетелей. Двое неизвестных участников заговора были убиты, а их тела и бумаги преданы огню.
+      </p>
+
+      <div class="dossier-card">
+        <p>
+          <strong>Ошибка заговорщиков:</strong> Батя Глеба был уверен, что огонь уничтожил все следы преступления и древние хроники. Но из-за обвала каменного свода пламя не добралось до нижнего зала хранилища.
+        </p>
+        <p style="margin-bottom:0;">
+          Спустя время расследование вышло на заброшенное логово, разобрало завал и получило полный доступ к уцелевшим архивам. Внутри оказались не только схемы заговора пятёрки и отчёты о резне, но и древние записи о природе самого Гостя.
+        </p>
+      </div>
+
+      <div class="cipher-box">
+        <div>ЗАШИФРОВАННАЯ ПОМЕТКА НА ПОЛЯХ ТЕТРАДИ БАТЬКА ГЛЕБА:</div>
+        <div class="cipher-text">⍙ ⟐ ✕ ⩔ ⌖ ⫳   ⫼ ⫶   ⟑ ⎾ ⏣ ⟐ ⫶ ⋀ ⩔</div>
+        <button class="decode-btn" onclick="toggleDecode()">РАСШИФРОВАТЬ СТРОКУ</button>
+        <div id="decoded" class="decoded-result">ПЕРЕВОД: «АРХИВЫ НЕ СГОРЕЛИ»</div>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 4 -->
+    <div id="tab4" class="section">
+      <h2>Что написано в архивах о Госте</h2>
+      <p>
+        Отдельный раздел уцелевших записей посвящён Гостю (Сеньке). Батя Глеба боялся его больше всех остальных, потому что понимал: перед ними не обычный человек.
+      </p>
+
+      <div class="dossier-card">
+        <p>
+          <strong>Сущность в маске вороны:</strong> Согласно древним свиткам из архива, Гостю около тысячи лет. Он не просто основатель первого ордена, а существо, намертво связанное с артефактом из глубины пещеры.
+        </p>
+        <p>
+          <strong>Свойства существа:</strong> Записи подтверждают, что Гость способен передвигаться абсолютно бесшумно, исчезать в тенях и чувствовать ложь. Маска вороны давно стала частью его сущности, даруя ему долгую жизнь и острый разум, недоступный простым людям.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Главная ошибка Бати:</strong> В дневнике есть тревожная приписка, сделанная уже после переворота 2024 года: заговорщики не нашли тело Гостя среди погибших в пещере. Он выжил, затаился и теперь охотится на тех, кто уничтожил его орден.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ДОСТУП: ОТКРЫТ ДЛЯ УЧАСТНИКОВ РАССЛЕДОВАНИЯ</span>
+      <span>АРХИВ #2024-GLB</span>
+    </div>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      const sections = document.querySelectorAll('.section');
+      const buttons = document.querySelectorAll('.tab-btn');
+      sections.forEach(s => s.classList.remove('active'));
+      buttons.forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleDecode() {
+      const el = document.getElementById('decoded');
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
